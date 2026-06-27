@@ -1,4 +1,6 @@
 using BookstoreApi.Configuration;
+using BookstoreApi.Persistence;
+using Microsoft.Extensions.Options;
 using Microsoft.OpenApi;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -16,6 +18,9 @@ builder.Services
     .ValidateDataAnnotations()
     .ValidateOnStart();
 
+// Singleton so the repository's write lock is shared across all requests.
+builder.Services.AddSingleton<IBookRepository, XmlBookRepository>();
+
 builder.Services.AddSwaggerGen(options =>
 {
     options.SwaggerDoc("v1", new OpenApiInfo
@@ -27,6 +32,11 @@ builder.Services.AddSwaggerGen(options =>
 });
 
 var app = builder.Build();
+
+CatalogInitializer.EnsureCatalogExists(
+    app.Environment,
+    app.Services.GetRequiredService<IOptions<BookStoreOptions>>().Value,
+    app.Logger);
 
 if (app.Environment.IsDevelopment())
 {
