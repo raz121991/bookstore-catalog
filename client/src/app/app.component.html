@@ -1,0 +1,12 @@
+<header class="topbar">
+  <span class="brand">Bookstore catalog</span>
+  <nav>
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Books</a>
+    <a routerLink="/books/new" routerLinkActive="active">Add book</a>
+    <a routerLink="/report" routerLinkActive="active">Report</a>
+  </nav>
+</header>
+
+<main class="content">
+  <router-outlet />
+</main>

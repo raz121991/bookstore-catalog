@@ -5,9 +5,16 @@ using BookstoreApi.Services;
 using Microsoft.Extensions.Options;
 using Microsoft.OpenApi;
 
+const string AngularDevCors = "AngularDevClient";
+
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
+
+// Let the Angular dev server (a different origin in development) call the API.
+// Production CORS depends on where the client is hosted and is left to deployment.
+builder.Services.AddCors(options => options.AddPolicy(AngularDevCors, policy =>
+    policy.WithOrigins("http://localhost:4200").AllowAnyHeader().AllowAnyMethod()));
 
 // Return validation and error responses as RFC 7807 ProblemDetails.
 builder.Services.AddProblemDetails();
@@ -46,6 +53,7 @@ if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
+    app.UseCors(AngularDevCors);
 }
 else
 {
