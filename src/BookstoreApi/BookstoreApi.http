@@ -1,3 +1,46 @@
-@BookstoreApi_HostAddress = http://localhost:5033
+@host = http://localhost:5033
 
-# Endpoint requests are added alongside the controllers.
+### List all books
+GET {{host}}/api/books
+Accept: application/json
+
+### Get a single book by ISBN
+GET {{host}}/api/books/9051234567897
+Accept: application/json
+
+### Add a book
+POST {{host}}/api/books
+Content-Type: application/json
+
+{
+  "isbn": "9780131103627",
+  "title": "The C Programming Language",
+  "language": "en",
+  "authors": ["Brian W. Kernighan", "Dennis M. Ritchie"],
+  "category": "programming",
+  "cover": "paperback",
+  "year": 1988,
+  "price": 45.00
+}
+
+### Update a book (ISBN in URL and body must match)
+PUT {{host}}/api/books/9780131103627
+Content-Type: application/json
+
+{
+  "isbn": "9780131103627",
+  "title": "The C Programming Language",
+  "language": "en",
+  "authors": ["Brian W. Kernighan", "Dennis M. Ritchie"],
+  "category": "programming",
+  "cover": "hardcover",
+  "year": 1988,
+  "price": 49.99
+}
+
+### Delete a book
+DELETE {{host}}/api/books/9780131103627
+
+### HTML report (added in the reporting stage)
+GET {{host}}/api/reports/books
+Accept: text/html

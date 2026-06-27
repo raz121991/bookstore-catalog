@@ -45,6 +45,11 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 }
+else
+{
+    // Turn unhandled exceptions into ProblemDetails instead of leaking details.
+    app.UseExceptionHandler();
+}
 
 app.UseHttpsRedirection();
 app.MapControllers();
