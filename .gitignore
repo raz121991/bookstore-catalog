@@ -1,0 +1,25 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+*.user
+
+# Test results
+[Tt]est[Rr]esult*/
+*.trx
+
+# IDE
+.vs/
+.idea/
+*.suo
+
+# Angular / Node
+client/node_modules/
+client/dist/
+client/.angular/
+npm-debug.log*
+
+# Runtime data written by the API. The committed seed lives at
+# src/BookstoreApi/Data/books.seed.xml; the working copy is generated.
+src/BookstoreApi/App_Data/

@@ -1,0 +1,3 @@
+@BookstoreApi_HostAddress = http://localhost:5033
+
+# Endpoint requests are added alongside the controllers.
