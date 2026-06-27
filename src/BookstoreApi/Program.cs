@@ -1,5 +1,6 @@
 using BookstoreApi.Configuration;
 using BookstoreApi.Persistence;
+using BookstoreApi.Reporting;
 using BookstoreApi.Services;
 using Microsoft.Extensions.Options;
 using Microsoft.OpenApi;
@@ -22,6 +23,7 @@ builder.Services
 // Singleton so the repository's write lock is shared across all requests.
 builder.Services.AddSingleton<IBookRepository, XmlBookRepository>();
 builder.Services.AddScoped<IBookService, BookService>();
+builder.Services.AddSingleton<HtmlReportWriter>();
 
 builder.Services.AddSwaggerGen(options =>
 {
