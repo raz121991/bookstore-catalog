@@ -23,3 +23,7 @@ npm-debug.log*
 # Runtime data written by the API. The committed seed lives at
 # src/BookstoreApi/Data/books.seed.xml; the working copy is generated.
 src/BookstoreApi/App_Data/
+
+# Assignment brief and build notes - kept locally, not part of the deliverable.
+claude.md
+insurtix - assignment .pdf
